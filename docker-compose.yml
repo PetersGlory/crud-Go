@@ -1,12 +1,10 @@
-version: '3.8'
-
 services:
   db:
     image: postgres:15-alpine
-    container_name: crud_postgres
+    container_name: crud_go_db
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 12@Peter #postgres
+      POSTGRES_PASSWORD: 12@Peter
       POSTGRES_DB: crud_db
     ports:
       - "5432:5432"
@@ -21,12 +19,10 @@ services:
       - crud_network
 
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: crud_app
+    build: .
+    container_name: crud_go_app
     environment:
-      DB_HOST: localhost
+      DB_HOST: db
       DB_PORT: 5432
       DB_USER: postgres
       DB_PASSWORD: 12@Peter

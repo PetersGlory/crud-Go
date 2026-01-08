@@ -58,6 +58,8 @@ docker-compose up --build -d
 
 The application will be available at `http://localhost:8080`
 
+Swagger API documentation (once running) is available at: [http://localhost:8080/swagger/index.html](http://localhost:8080/swagger/index.html)
+
 ### 3. Stop the application
 
 ```bash
